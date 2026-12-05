@@ -1,0 +1,3 @@
+- [ ] Build the two-page Britti School site and shared navigation/footer from the supplied brief.
+- [ ] Add class availability, mobile WhatsApp campus choice, and a validated preview-only admission form.
+- [ ] Check the pages at mobile, tablet, and desktop sizes; run focused tests and review build/runtime logs.

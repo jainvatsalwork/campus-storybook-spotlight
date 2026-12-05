@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep school copy, contact details, class facts, and media references in `src/content/site.ts`, with reusable site framing in `src/components`; this keeps both public pages consistent and easy to update.
