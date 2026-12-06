@@ -1,5 +1,4 @@
 import {
-  campusOrder,
   classLevels,
   siteContent,
   type CampusId,
@@ -20,7 +19,7 @@ export function getClassOffers(classId: ClassLevelId): ClassOffer[] {
   const level = classLevels.find((item) => item.id === classId);
   if (!level) return [];
 
-  return campusOrder
+  return siteContent.campusOrder
     .filter((campusId) => siteContent.campuses[campusId].classes.includes(classId))
     .map((campusId) => ({
       campusId,

@@ -32,3 +32,4 @@ use the editor.
 ## Project architecture
 
 - Keep school copy, contact details, class facts, and media references in `src/content/site.ts`, with reusable site framing in `src/components`; this keeps both public pages consistent and easy to update.
+- Keep each page in its TanStack route file and shared site framing in `src/components`, so every public page follows the app's route structure.

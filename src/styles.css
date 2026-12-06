@@ -70,6 +70,14 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Libre Caslon Display", Georgia, serif;
+  --color-ink: var(--ink);
+  --color-britti-blue: var(--britti-blue);
+  --color-uniform-teal: var(--uniform-teal);
+  --color-paper: var(--paper);
+  --color-mist: var(--mist);
+  --color-slate: var(--slate);
 }
 
 :root {
@@ -152,5 +160,142 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+  }
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.25rem;
+  --ink: oklch(0.24316 0.06179 260.88);
+  --britti-blue: oklch(0.50047 0.14809 252.05);
+  --uniform-teal: oklch(0.50984 0.0825 188.3);
+  --paper: oklch(1 0 0);
+  --mist: oklch(0.95897 0.00588 239.82);
+  --slate: oklch(0.44744 0.03427 261.32);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--britti-blue);
+  --primary-foreground: var(--paper);
+  --secondary: var(--mist);
+  --secondary-foreground: var(--ink);
+  --muted: var(--mist);
+  --muted-foreground: var(--slate);
+  --accent: color-mix(in oklch, var(--uniform-teal) 12%, var(--paper));
+  --accent-foreground: var(--ink);
+  --destructive: var(--slate);
+  --destructive-foreground: var(--paper);
+  --border: color-mix(in oklch, var(--ink) 18%, var(--paper));
+  --input: color-mix(in oklch, var(--ink) 25%, var(--paper));
+  --ring: var(--uniform-teal);
+  --chart-1: var(--britti-blue);
+  --chart-2: var(--uniform-teal);
+  --chart-3: var(--ink);
+  --chart-4: var(--slate);
+  --chart-5: var(--mist);
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--britti-blue);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--mist);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--uniform-teal);
+}
+
+.dark {
+  color-scheme: dark;
+  --background: var(--ink);
+  --foreground: var(--paper);
+  --card: color-mix(in oklch, var(--ink) 84%, var(--paper));
+  --card-foreground: var(--paper);
+  --popover: color-mix(in oklch, var(--ink) 84%, var(--paper));
+  --popover-foreground: var(--paper);
+  --primary: var(--britti-blue);
+  --primary-foreground: var(--paper);
+  --secondary: color-mix(in oklch, var(--ink) 82%, var(--paper));
+  --secondary-foreground: var(--paper);
+  --muted: color-mix(in oklch, var(--ink) 82%, var(--paper));
+  --muted-foreground: color-mix(in oklch, var(--slate) 55%, var(--paper));
+  --accent: color-mix(in oklch, var(--uniform-teal) 28%, var(--ink));
+  --accent-foreground: var(--paper);
+  --destructive: var(--slate);
+  --destructive-foreground: var(--paper);
+  --border: color-mix(in oklch, var(--paper) 18%, var(--ink));
+  --input: color-mix(in oklch, var(--paper) 25%, var(--ink));
+  --ring: var(--uniform-teal);
+  --sidebar: var(--ink);
+  --sidebar-foreground: var(--paper);
+  --sidebar-primary: var(--britti-blue);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: color-mix(in oklch, var(--ink) 82%, var(--paper));
+  --sidebar-accent-foreground: var(--paper);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--uniform-teal);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+}
+
+.site-container {
+  width: min(100% - 3rem, 88rem);
+  margin-inline: auto;
+}
+
+.hero-enter {
+  animation: hero-fade 700ms ease-out both;
+}
+
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#our-school,
+#learning,
+#campuses {
+  scroll-margin-top: 6rem;
+}
+
+@media (max-width: 39.999rem) {
+  .site-container {
+    width: min(100% - 2rem, 88rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-enter {
+    animation: none;
   }
 }
